@@ -2,22 +2,22 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("Inheritance!");
 
-        // testing out a savings account
-        SavingsAccount testSavingsAccount = new SavingsAccount("Joe", 123.23, .01);
+        // Account testAccount = new Account("Joe", 123.45);
+        // System.out.println(testAccount);
+
+        SavingsAccount testSavingsAccount = new SavingsAccount("Joe", 123.45);
         System.out.println(testSavingsAccount);
-        testSavingsAccount.applyInterest();
+        testSavingsAccount.earnInterest();
         System.out.println(testSavingsAccount);
 
-        // testing out a checking account
-        CheckingAccount testCheckingAccount = new CheckingAccount("Bill", 54.36);
+        CheckingAccount testCheckingAccount = new CheckingAccount("Bill", 345.67);
         System.out.println(testCheckingAccount);
         testCheckingAccount.orderChecks();
         System.out.println(testCheckingAccount);
 
-        // testing out a HY savings account
-        HighYieldSavingsAccount testHYSavingsAccount = new HighYieldSavingsAccount("Xavier", 265.14);
+        HighYieldSavingsAccount testHYSavingsAccount = new HighYieldSavingsAccount("Xavier", 234.56);
         System.out.println(testHYSavingsAccount);
-        testHYSavingsAccount.applyInterest();
+        testHYSavingsAccount.earnInterest();
         System.out.println(testHYSavingsAccount);
 
     }

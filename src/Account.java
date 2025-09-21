@@ -1,4 +1,4 @@
-// the abstract modifier means we can't actually make an Account, we can only use this to create specific kinds of accounts
+// there will never be an account object created, there may be things that are accounts created
 
 public abstract class Account {
     private int pin;
@@ -9,37 +9,27 @@ public abstract class Account {
     Account(String owner, double startingBalance){
         this.owner = owner;
         balance = startingBalance;
-        pin = 1234;
+        setPin();
         type = "account";
     }
 
-    // you don't actually need the Override keyword, but it will save you headaches later
-    // if you're intending to override a method you should definitely use the keyword Override
+    // TODO write a real set pin method
+    private void setPin(){
+        pin = 1234;
+    }
+
     @Override
     public String toString(){
         return owner + " has a balance of " + balance + " in their " + type + ".";
     }
 
-    // TODO write a setPin method
-
-    // TODO write an adjustBalance method
-
-    protected double getBalance(){
+    public double getBalance() {
         return balance;
     }
 
-    /**
-     * Set a new balance for an account
-     *
-     * @param newBalance the new balance of the account
-     * @throws ArithmeticException if the new balance is negative
-     */
-    protected void setBalance(double newBalance){
-        if (newBalance >= 0) {
-            balance = newBalance;
-        } else {
-            throw new ArithmeticException("Account balance cannot be negative.");
-        }
+    protected void adjustBalance(double amount){
+        // TODO add some handling for if the balance were made negative
+        balance += amount;
     }
 
 }

@@ -1,21 +1,31 @@
 public class SavingsAccount extends Account{
     private double interestRate;
 
-    SavingsAccount(String owner, double startingBalance, double interestRate){
+    SavingsAccount(String owner, double startingBalance){
         // make an account first since our savings account is an account
         super(owner, startingBalance);
+
         // accounts don't have interest, but savings accounts do
-        this.interestRate = interestRate;
+        interestRate = .01;
+
         // set the type of account to "savings account"
         type = "savings account";
     }
 
-    public void applyInterest(){
-        // get the balance before interest
-        double oldBalance = getBalance();
-        // calculate the new balance
-        double newBalance = (1+interestRate)*oldBalance;
-        // set the balance to the new balance
-        setBalance(newBalance);
+    protected void earnInterest(){
+        // calculate interest earned
+        double interest = getBalance() * interestRate;
+
+        // add interest to account
+        adjustBalance(interest);
+    }
+
+    protected void setInterestRate(double interestRate){
+        // interest rate should be between 0% and 100%
+        if (interestRate > 0 && interestRate <1){
+            this.interestRate = interestRate;
+        } else {
+            throw new IllegalArgumentException("That's not a valid interest rate.");
+        }
     }
 }
